@@ -302,7 +302,7 @@ Fallback: `'Poppins', 'Segoe UI', Arial, sans-serif`
 │  @ipa.social         │
 │                      │
 │  [WhatsApp]          │
-│  (19) 99225-2700     │
+│  (19) 99516-5835     │
 │                      │
 │  [E-mail]            │
 │  ipasolidario01@     │

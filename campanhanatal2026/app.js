@@ -88,11 +88,7 @@
       const nome = el('h3', 'cartao__nome', b.nome);
       const desc = el('p', 'cartao__desc', b.descricao || '');
       const preco = el('p', 'cartao__preco', brl(b.preco));
-      const prom = document.createElement('p');
-      prom.className = 'cartao__prometidos';
-      const promNum = document.createElement('strong');
-      promNum.textContent = num(b.total);
-      prom.append(promNum, document.createTextNode(' já prometidos'));
+      // contagem por brinquedo não aparece para o doador (fica só no relatório interno)
 
       const cont = document.createElement('div');
       cont.className = 'contador';
@@ -113,10 +109,10 @@
       input.addEventListener('focus', () => input.select());
 
       cont.append(menos, input, mais);
-      corpo.append(nome, desc, preco, prom, cont);
+      corpo.append(nome, desc, preco, cont);
       art.append(foto, corpo);
       grade.append(art);
-      b._ui = { art, selo, input, menos, mais, promNum };
+      b._ui = { art, selo, input, menos, mais };
       pintarCartao(b);
     }
   }
@@ -192,7 +188,7 @@
     $('metaPct').textContent = estado.meta > 0 ? `· ${Math.floor((total / estado.meta) * 100)}%` : '';
     if (porBrinquedo) {
       for (const b of estado.brinquedos) {
-        if (porBrinquedo[b.id] != null) { b.total = porBrinquedo[b.id]; b._ui.promNum.textContent = num(b.total); }
+        if (porBrinquedo[b.id] != null) { b.total = porBrinquedo[b.id]; }
       }
     }
   }
